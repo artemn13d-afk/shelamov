@@ -49,9 +49,8 @@ footer{padding-bottom:80px}
 </style>
 <body id="top"><main><div class="reviews"><div class="wrap"><header><a class="logo" href="index.html#top"><svg width="32" height="46" viewBox="0 0 32 46" fill="none" stroke="#dda678" stroke-width="1.5"><path d="M16 42C-8 35 17 20 15 3C24 16 39 32 16 42Z"/><path d="M16 42Q6 35 19 23Q17 30 22 33Q24 38 16 42Z"/></svg><span>SHELAMOV.ORG<em>Частный ритуальный агент</em></span></a><nav><a href="index.html#about">Обо мне</a><a href="index.html#services">Услуги</a><a aria-current="page" href="reviews.html">Отзывы</a><a href="index.html#faq">Частые вопросы</a><a class="mobile" href="tel:+79269022206">+7 (926) 902-22-06</a></nav><a class="btn" href="tel:+79269022206">+7 (926) 902-22-06</a><button aria-expanded="false">Меню ☰</button></header>
 <section><div><small>Валерий Шеламов</small><h1 style="font-size:clamp(44px,6vw,82px)">Отзывы</h1><p>Если я помог вашей семье, буду благодарен за несколько слов о том, что было важно для вас и что можно улучшить.</p><div id="published" aria-live="polite">Загрузка отзывов…</div></div>
-<form id="feedback"><h3>Оставить отзыв</h3><div>Ваша оценка</div><div class="stars" role="group" aria-label="Оценка"></div><label for="author">Имя или инициалы</label><input id="author" maxlength="48" placeholder="Можно не указывать"><label for="body">Ваш отзыв</label><textarea id="body" rows="5" required maxlength="600" placeholder="Расскажите о вашем опыте"></textarea><p>Пожалуйста, не указывайте фамилии, телефоны, адреса и сведения об умершем.</p><button class="send">Предпросмотр</button>
-<div id="preview" hidden><div></div><p>Можно отправить отзыв Валерию по СМС на +7 (926) 902-22-06. Сообщение откроется для проверки. Для публикации на сайте укажите согласие в сообщении.</p><div class="tools"><a id="sms" class="btn primary">Отправить по СМС</a><button id="copy" type="button">Скопировать</button><button id="share" type="button" hidden>Поделиться</button></div><p>Для отправки через GitHub потребуется аккаунт. После подтверждения на GitHub текст и ваш профиль будут видны всем. На этом сайте отзыв появится после проверки.</p><button id="github" type="button">Перейти на GitHub ↗</button></div>
-<p role="status" id="notice"></p></form></section></div></div></main>
+<form id="feedback"><h3>Оставить отзыв</h3><div>Ваша оценка</div><div class="stars" role="group" aria-label="Оценка"></div><label for="author">Имя или инициалы</label><input id="author" maxlength="48" placeholder="Можно не указывать"><label for="body">Ваш отзыв</label><textarea id="body" rows="5" required maxlength="600" placeholder="Расскажите о вашем опыте"></textarea><p>Отправка на проверку через Telegram @Shell_Vlr. Пожалуйста, не указывайте фамилии, телефоны, адреса и сведения об умершем.</p><button class="send">Предпросмотр</button>
+<div id="preview" hidden><div></div><p>Отзыв будет передан на проверку в личный чат @Shell_Vlr. Проверьте текст и нажмите «Отправить» в Telegram. Если текст не подставился, скопируйте его вручную.</p><label style="display:flex;gap:10px;font:15px/1.5 Arial"><input style="width:auto" type="checkbox" id="allow">Разрешаю опубликовать текст, подпись и оценку на сайте после проверки</label><div class="tools"><a id="telegram" class="btn primary" target="_blank" rel="noopener noreferrer">Отправить в Telegram ↗</a><button type="button" id="copy">Скопировать</button></div></div><p role="status" id="notice"></p></form></section></div></div></main>
 <footer><div class="wrap"><a href="tel:+79269022206">+7 (926) 902-22-06</a><a href="#top">Наверх &uarr;</a></div></footer>
 <script>
 const menu=document.querySelector('nav'),btn=document.querySelector('button')
@@ -74,7 +73,7 @@ const answers=[
 [/телеф|контакт|позвон|связ|номер|ватсап|телеграм|оператор|агент/,'Телефон Валерия +7 (926) 902-22-06. Этот чат отвечает автоматически и не передаёт сообщения Валерию.'],
 [/докум|справ|свидетель/,'Составьте список документов, которые у вас уже есть. Валерий поможет уточнить, чего не хватает и куда обратиться. Фотографии документов в чат отправлять не нужно.'],
 [/транспорт|машин|автобус|перевоз|катафал/,'Для заказа транспорта понадобятся маршрут, время выезда и примерное число пассажиров. Подумайте, потребуется ли обратная поездка.'],
-[/отзыв|благодар/,'На странице «Отзывы» можно выбрать оценку, написать несколько слов и выбрать способ передачи отзыва.'],
+[/отзыв|благодар/,'На странице «Отзывы» можно выбрать оценку, написать несколько слов и передать отзыв в Telegram @Shell_Vlr.'],
 [/прощан|церемон|цвет|зал/,'Для прощания обсудите с семьёй место, время, число гостей, цветы и важные для вас традиции. Валерий поможет согласовать порядок церемонии.'],
 [/нача|делать|умер|смерт|скончал|потер|перв|помог/,'Если вы потеряли близкого, примите мои соболезнования. Для первого разговора достаточно назвать город и рассказать, что уже сделано. Все решения сразу принимать не нужно.'],
 [/услуг|организ|похорон|сопровож/,'Валерий помогает подготовить документы, организовать прощание и транспорт, сопровождает семью в день похорон. О чём рассказать подробнее?'],
@@ -92,7 +91,10 @@ const b=document.createElement('button');b.type='button';b.textContent='★';b.s
 b.onclick=()=>{rating=n;Array.from(stars.children).forEach((el,i)=>{el.classList.toggle('on',i<n);el.setAttribute('aria-pressed',i===n-1)});reset()};stars.append(b)}
 const panel=form.querySelector('#preview'),text=form.querySelector('textarea'),author=form.querySelector('input')
 function reset(){panel.hidden=true;notice.textContent=''}
-form.oninput=reset
+const allow=form.querySelector('#allow')
+function updateLink(){form.querySelector('#telegram').href='https://t.me/Shell_Vlr?text='+encodeURIComponent(message())}
+function message(){return 'Отзыв для SHELAMOV.ORG\n'+draft+'\n\n'+(allow.checked?'Согласен на публикацию текста, подписи и оценки на сайте.':'Только для личного ознакомления. Не публиковать.')}
+form.oninput=e=>{if(e.target===allow){updateLink();return}allow.checked=false;reset()}
 function render(parent,name,score,body){let card=document.createElement('article')
 for(const [tag,value] of [['b','★'.repeat(score)+' · '+score+'/5'],['p',body],['span',name]]){let el=document.createElement(tag);el.textContent=value;card.append(el)}
 parent.append(card)}
@@ -102,18 +104,15 @@ if(!rating){notice.textContent='Выберите оценку от 1 до 5.';st
 if(!text.value.trim()){notice.textContent='Напишите отзыв.';text.focus();return}
 let name=author.value.trim()||'Без подписи',body=text.value.trim()
 draft='Оценка '+rating+'/5\n'+name+'\n'+body
-form.querySelector('#sms').href='sms:+79269022206'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(draft);const sample=panel.querySelector('div');sample.replaceChildren();render(sample,name,rating,body);panel.hidden=false;notice.textContent='Это предварительный просмотр. Отзыв ещё не отправлен.'
+updateLink();const sample=panel.querySelector('div');sample.replaceChildren();render(sample,name,rating,body);panel.hidden=false;notice.textContent='Это предварительный просмотр. Отзыв ещё не отправлен.'
 panel.scrollIntoView({block:'nearest'})}
-form.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(draft);notice.textContent='Скопировано. Вставьте отзыв в сообщение получателю.'}catch{notice.textContent='Выделите текст в предпросмотре и скопируйте вручную.'}}
-const share=form.querySelector('#share');share.hidden=!navigator.share
-share.onclick=async()=>{try{await navigator.share({text:draft})}catch{notice.textContent='Отправка отменена. Текст остался в форме.'}}
-form.querySelector('#github').onclick=()=>{window.open('https://github.com/artemn13d-afk/shelamov/issues/new?title='+encodeURIComponent('Отзыв о работе Валерия')+'&body='+encodeURIComponent(draft),'_blank','noopener,noreferrer')}
+form.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(message());notice.textContent='Скопировано. Вставьте отзыв в сообщение получателю.'}catch{notice.textContent='Выделите текст в предпросмотре и скопируйте вручную.'}}
 async function load(){
 try{
 const response=await fetch('https://api.github.com/repos/artemn13d-afk/shelamov/issues?state=all&labels=approved&per_page=100',{signal:AbortSignal.timeout(9000)})
 if(!response.ok)throw Error()
 const reviews=await response.json();list.replaceChildren()
-for(const item of reviews){if(item.pull_request||item.title!=='Отзыв о работе Валерия')continue
+for(const item of reviews){if(item.user?.login!=="artemn13d-afk"||item.pull_request||item.title!=='Отзыв о работе Валерия')continue
 const m=(item.body||'').replaceAll('\r','').match(/^Оценка ([1-5])\/5\n([^\n]{1,48})\n([\s\S]{1,900})$/)
 if(m)render(list,m[2],Number(m[1]),m[3])}
 if(!list.childElementCount)list.textContent='Опубликованных отзывов пока нет.'
